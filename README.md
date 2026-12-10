@@ -1,4 +1,4 @@
-# រិទ្ធីសាល & ដេវីត — Wedding Invitation
+# ស្រេង ស៊ីវម៉េង & សុខ ខេង — Wedding Invitation
 
 Local clone of [raksmey-pheakdey.vercel.app](https://raksmey-pheakdey.vercel.app/) with the published HTML, CSS, JS, fonts, images, and gift QR assets.
 
