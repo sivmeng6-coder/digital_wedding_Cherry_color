@@ -1,0 +1,10 @@
+{
+  "name": "sivmeng-ping",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local clone of https://sivmeng-ping.vercel.app wedding invitation",
+  "scripts": {
+    "start": "npx --yes serve -l 5173 .",
+    "dev": "npx --yes serve -l 5173 ."
+  }
+}
