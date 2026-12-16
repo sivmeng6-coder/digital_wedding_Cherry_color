@@ -20,6 +20,39 @@
   <script type="module" crossorigin src="/assets/main-DM3xDQch.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/i18n-BP4kNe6N.js">
   <link rel="stylesheet" crossorigin href="/assets/i18n-DctJJAsA.css">
+  <!-- map-image override -->
+  <style>
+    #venue-card { 
+      overflow:hidden;
+      opacity:0;
+      transform:translateY(28px) scale(.94);
+      transform-origin:center;
+      will-change:transform, opacity;
+    }
+    #venue-card .linemap {
+      transform:scale(1.12);
+      opacity:.35;
+      will-change:transform, opacity;
+    }
+    #venue-card.is-map-visible {
+      animation:venue-card-enter 1.25s cubic-bezier(.2,.75,.25,1) both;
+    }
+    #venue-card.is-map-visible .linemap {
+      animation:venue-map-reveal 1.55s cubic-bezier(.2,.75,.25,1) .18s both;
+    }
+    @keyframes venue-card-enter {
+      0% { opacity:0; transform:translateY(28px) scale(.94); }
+      100% { opacity:1; transform:translateY(0) scale(1); }
+    }
+    @keyframes venue-map-reveal {
+      0% { opacity:.35; transform:scale(1.12); filter:blur(2px); }
+      100% { opacity:1; transform:scale(1); filter:blur(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #venue-card, #venue-card .linemap { opacity:1; transform:none; filter:none; }
+      #venue-card.is-map-visible, #venue-card.is-map-visible .linemap { animation:none; }
+    }
+  </style>
 </head>
 <body class="is-locked" data-lang="km">
   <!-- global SVG defs -->
@@ -279,6 +312,38 @@
     <button class="lb-btn lb-next" type="button" id="lb-next" aria-label="Next">›</button>
     <div class="lb-count caps" id="lb-count"></div>
   </dialog>
+  <script>
+    (() => {
+      const replaceMapDrawings = () => {
+        document.querySelectorAll('.linemap').forEach((drawing) => {
+          if (drawing.tagName?.toLowerCase() === 'svg') {
+            const image = document.createElement('img');
+            image.className = 'linemap';
+            image.src = './assets/map_image.jpg';
+            image.alt = 'Map to Tonlé Bassac II Restaurant';
+            image.loading = 'eager';
+            image.decoding = 'async';
+            drawing.replaceWith(image);
+          }
+        });
+      };
+
+      replaceMapDrawings();
+
+      const venueCard = document.getElementById('venue-card');
+      if (venueCard) {
+        const venueObserver = new IntersectionObserver((entries) => {
+          if (entries[0]?.isIntersecting) {
+            venueCard.classList.add('is-map-visible');
+            venueObserver.unobserve(venueCard);
+          }
+        }, { threshold: 0.35, rootMargin: '0px 0px -8% 0px' });
+        venueObserver.observe(venueCard);
+      }
+
+      new MutationObserver(replaceMapDrawings).observe(document.body, { childList: true, subtree: true });
+    })();
+  </script>
 
 </body>
 </html>

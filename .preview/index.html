@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Venue Card Fade Zoom Preview</title>
+  <style>
+    :root { --paper:#684048; }
+    * { box-sizing:border-box; }
+    html,body { margin:0; min-height:100%; }
+    body { min-height:180vh; padding:90vh 24px 24px; background:var(--paper); }
+    .venue__card {
+      width:min(640px, calc(100vw - 48px));
+      margin:0 auto;
+      padding:clamp(12px,3vw,24px);
+      background:var(--paper);
+      opacity:0;
+      transform:translateY(28px) scale(.94);
+      transform-origin:center;
+      overflow:hidden;
+    }
+    .venue__card.is-visible {
+      animation:venue-card-enter 1.25s cubic-bezier(.2,.75,.25,1) both;
+    }
+    .linemap {
+      display:block;
+      width:100%;
+      height:auto;
+      border:1px solid rgba(216,189,119,.45);
+      box-shadow:0 18px 55px rgba(45,17,22,.28);
+      transform:scale(1.12);
+      opacity:.35;
+    }
+    .venue__card.is-visible .linemap {
+      animation:venue-map-reveal 1.55s cubic-bezier(.2,.75,.25,1) .18s both;
+    }
+    @keyframes venue-card-enter {
+      0% { opacity:0; transform:translateY(28px) scale(.94); }
+      100% { opacity:1; transform:translateY(0) scale(1); }
+    }
+    @keyframes venue-map-reveal {
+      0% { opacity:.35; transform:scale(1.12); filter:blur(2px); }
+      100% { opacity:1; transform:scale(1); filter:blur(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .venue__card, .linemap { opacity:1; transform:none; filter:none; }
+      .venue__card.is-visible, .venue__card.is-visible .linemap { animation:none; }
+    }
+  </style>
+</head>
+<body>
+  <figure class="venue__card" id="venue-card">
+    <img class="linemap" src="../map_image.jpg" alt="Wedding map preview">
+  </figure>
+  <script>
+    const card = document.getElementById('venue-card');
+    const observer = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        card.classList.add('is-visible');
+        observer.disconnect();
+      }
+    }, { threshold: 0.35, rootMargin: '0px 0px -8% 0px' });
+    observer.observe(card);
+  </script>
+</body>
+</html>
