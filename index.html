@@ -52,6 +52,9 @@
       #venue-card, #venue-card .linemap { opacity:1; transform:none; filter:none; }
       #venue-card.is-map-visible, #venue-card.is-map-visible .linemap { animation:none; }
     }
+    #words-card .paper__person {
+      align-self:start;
+    }
   </style>
 </head>
 <body class="is-locked" data-lang="km">
@@ -177,7 +180,7 @@
         </div>
         <div class="couple__photo">
           <div class="scallop-frame" id="couple-frame">
-            <img src="/img/cozy-1280.webp" srcset="/img/cozy-640.webp 640w, /img/cozy-1280.webp 1280w, /img/cozy-2000.webp 2000w" sizes="(max-width:860px) 86vw, 40vw" alt="Raksmey and Pheakdey in the wooden house" loading="lazy" style="object-position:40% 50%" />
+            <img src="/img/cozy-1280.webp" srcset="/img/cozy-640.webp 640w, /img/cozy-1280.webp 1280w, /img/cozy-2000.webp 2000w" sizes="(max-width:860px) 86vw, 40vw" alt="Raksmey and Pheakdey in the wooden house" loading="lazy" style="object-position:55% 50%" />
           </div>
           <div class="couple__amp" id="couple-amp"><span class="foil">&amp;</span></div>
           <div class="couple__butterfly" id="couple-butterfly"></div>
@@ -233,13 +236,17 @@
           <source media="(min-aspect-ratio: 1/1)" srcset="/img/pond-w-1280.webp 1280w, /img/pond-w-2000.webp 2000w" sizes="100vw" />
           <img class="pond__fallback" src="/img/pond-1280.webp" srcset="/img/pond-640.webp 640w, /img/pond-1280.webp 1280w, /img/pond-2000.webp 2000w" sizes="100vw" alt="Candles and lotus offerings on the pond" loading="lazy" id="pond-img" />
         </picture>
+<!--
         <canvas class="pond__canvas" id="pond-canvas"></canvas>
         <div class="pond__shade"></div>
+-->
         <div class="pond__text">
           <div class="kicker" data-t="pondKicker"></div>
           <div class="display foil" style="font-size:var(--t-l)"><span data-name="groom-short"></span> <span style="font-family:var(--f-script)">&amp;</span> <span data-name="bride-short"></span></div>
         </div>
-        <div class="pond__hint" data-t="pondLine"></div>
+
+       <!-- <div class="pond__hint" data-t="pondLine"></div>-->
+
       </div>
     </section>
 
